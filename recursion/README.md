@@ -28,16 +28,16 @@ func fibonacci(n int) int {
 	if n <= 1 {
 		return n
 	}
-	return fibonacci(n - 1) + fibonacci(n-2)
+	return fibonacci(n-1) + fibonacci(n-2)
 }
 ```
 
 When formulating recursive algorithms, it is essential to consider the following four rules of recursion:
 
-1. It is imperative to establish a base case, or else the program keep recursing and terminate abruptly after running out of stack memory
+1. It is imperative to establish a base case, or else the program will keep recursing and terminate abruptly after running out of stack memory
 2. The algorithm should progress toward the base case at each recursive call
 3. Recursive calls are presumed effective; thus, traversing every recursive call and performing bookkeeping is unnecessary
-4. Use memoization, a technique that prevents redundant computation by caching previously computed results, can enhance the algorithm's efficiency.
+4. Memoization, a technique that prevents redundant computation by caching previously computed results, can enhance the algorithm's efficiency.
 
 ## Complexity
 
@@ -53,11 +53,11 @@ The space complexity of recursive calls is affected by having to store a copy of
 
 ## Application
 
-Recursion finds practical application within a range of algorithms, including [Dynamic Programming](../dp), [Graph](../graph), [Divide-and-conquer](../dnc), and [Backtracking](../backtracking). Typically, recursion is best suited to problems that exhibit sub-problems or require calculating the nth or first nth value in a series.
+Recursion finds practical application within a range of algorithms, including [Dynamic Programming](../dp), [Graph](../graph), [Divide-and-conquer](../dnc), and [Backtracking](../backtracking). Typically, recursion is best suited to problems that exhibit sub-problems or require calculating the nth value or the first n values in a series.
 
 ## Rehearsal
 
-- [Reverse an integer recursively](./reverse_number_test.go), [Solution](./reverse_number.go)
+- [Reverse an Integer Recursively](./reverse_number_test.go), [Solution](./reverse_number.go)
 - [Palindrome](./is_palindrome_test.go), [Solution](./is_palindrome.go)
 - [Climbing Stairs](./climbing_stairs_test.go), [Solution](./climbing_stairs.go)
 - [Exponentiation](./exponentiation_test.go), [Solution](./exponentiation.go)
