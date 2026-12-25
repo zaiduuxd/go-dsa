@@ -9,13 +9,13 @@ In Go, [strings](https://go.dev/blog/strings) are a data type. Behind the scenes
 The `strings` package provides several useful convenience functions. Examples include:
 
 - [Index](https://golang.org/pkg/strings/#Index), [Contains](https://golang.org/pkg/strings/#Contains), [HasPrefix](https://golang.org/pkg/strings/#HasPrefix), [HasSuffix](https://golang.org/pkg/strings/#HasSuffix)
-- [Split](https://golang.org/pkg/strings/#Split), [Fields](https://golang.org/pkg/strings/#Split), [Join](https://golang.org/pkg/strings/#Join)
+- [Split](https://golang.org/pkg/strings/#Split), [Fields](https://golang.org/pkg/strings/#Fields), [Join](https://golang.org/pkg/strings/#Join)
 - [Repeat](https://golang.org/pkg/strings/#Repeat)
 - [ReplaceAll](https://golang.org/pkg/strings/#ReplaceAll)
-- [Title](https://golang.org/pkg/strings/#Title), [ToLower](https://golang.org/pkg/strings/#ToLower), [ToUpper](https://golang.org/pkg/strings/#ToUpper)
+- [ToLower](https://golang.org/pkg/strings/#ToLower), [ToUpper](https://golang.org/pkg/strings/#ToUpper)
 - [Trim](https://golang.org/pkg/strings/#Trim), [TrimSpace](https://golang.org/pkg/strings/#TrimSpace), [TrimSuffix](https://golang.org/pkg/strings/#TrimSuffix), [TrimPrefix](https://golang.org/pkg/strings/#TrimPrefix)
 
-When a iterating every character in a string in Go using the `range` keyword, every element becomes a [rune](https://blog.golang.org/strings#TOC_5.) which is an alias for the type `int32`. If the code being written works with many single-character strings, it is better to define variables and function parameters as `rune` rather than convert them many times. The following code shows how to iterate through a string.
+When iterating over every character in a string in Go using the `range` keyword, every element becomes a [rune](https://go.dev/blog/strings#code-points-characters-and-runes) which is an alias for the type `int32`. If the code being written works with many single-character strings, it is better to define variables and function parameters as `rune` rather than convert them many times. The following code shows how to iterate through a string.
 
 ```Go
 package main
@@ -27,9 +27,9 @@ import "fmt"
 
  Char #0 "a" has value 97
  Char #1 "A" has value 65
- Char #2 "和" has value 21644
- Char #5 "平" has value 24179
- Char #8 "😊" has value 128522
+ Char #2 "𓅚" has value 78170
+ Char #6 "😊" has value 128522
+ 
 */
 func main() {
 	for i, r := range "aA𓅚😊" {
@@ -38,7 +38,7 @@ func main() {
 }
 ```
 
-A very common tool to use for manipulating strings in Go is the `fmt.Sprintf` function. This is specially useful when converting many values into a string.
+A very common tool to use for manipulating strings in Go is the `fmt.Sprintf` function. This is especially useful when converting many values into a string.
 
 ```Go
 package main
@@ -59,9 +59,9 @@ func main() {
 
 Unlike many other programming languages, in Go [regular expressions](https://golang.org/pkg/regexp/) are [guaranteed](https://swtch.com/~rsc/regexp/regexp1.html) to have O(n) time complexity where n is the length of the input, making them a viable and practical option for pattern matching in a string.
 
-Here is an example of how you can find a pattern using regular expressions in Go. Given a string return the string if it contains a fish word. A fish word is a word that starts with `fi` optionally followed by other character(s) and ends with `sh`. Examples include {`fish`, `finish`}.
+Here is an example of how you can find a pattern using regular expressions in Go. Given a string return the string if it contains a fish word. A fish word is a word that contains `fi` optionally followed by other character(s) and ends with `sh`. Examples include {`fish`, `finish`}.
 
-```GO
+```Go
 package main
 
 import (
@@ -86,11 +86,11 @@ func main() {
 
 ## Complexity
 
-Since strings are slices of bytes, the time complexity of string operations should be similar to [arrays](../array/). Reading a character at a given index is O(1), but since strings are immutable modifying them involves creating a new string making it a O(n) operation. Go standard library includes `strings.Builder` for more efficient string building.
+Since strings are slices of bytes, the time complexity of string operations should be similar to [arrays](../array/). Reading a character at a given index is O(1), but since strings are immutable modifying them involves creating a new string making it an O(n) operation. The Go standard library includes `strings.Builder` for more efficient string building.
 
-The space complexity to store a string depends on the type of characters. This following example shows how we can index a string and print the hexadecimal value of every byte in it.
+The space complexity to store a string depends on the type of characters. The following example shows how we can index a string and print the hexadecimal value of every byte in it.
 
-```GO
+```Go
 package main
 
 import "fmt"
