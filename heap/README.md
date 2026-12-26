@@ -9,7 +9,7 @@ A heap must satisfy two conditions:
 
 As a result, if all elements are pushed to the min or max heap and then popped one by one, a sorted list in ascending or descending order is attained. This sorting technique known as [heap sort](./heap_sort_test.go) works in O(n*Logn) time. While other comparison based sorting algorithms are available, none can be more efficient than O(n*Log n).
 
-When pushing an element to a heap, because of the structure property, the new element is always added to the first available position on the lowest level of the heap, filling from left to right. Then to maintain the heap property, if the newly inserted element is smaller than its parent in a min heap (larger in a max heap), the newly added element is percolated up by being swapped with its parent. The child and parents are swapped until the heap property is achieved.
+When pushing an element to a heap, because of the structure property, the new element is always added to the first available position on the lowest level of the heap, filling from left to right. Then to maintain the heap property, if the newly inserted element is smaller than its parent in a min heap (larger in a max heap), the newly added element is percolated up by being swapped with its parent. the child and parents are swapped until the heap property is achieved. Building a heap from an existing array can be done in O(n) by sifting down from the last parent to the root, although pushing each element one at a time takes O(n*Log n).
 
 ```ASCII
 [Figure 1] Minimum heap push operation
