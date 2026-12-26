@@ -5,9 +5,9 @@ Recursion is a computational technique that implements a [divide-and-conquer](..
 - One or more base cases that provide output for simple inputs and terminate recursion
 - A recursive case that combines the outputs obtained from recursive function calls to generate a solution for the original problem
 
-Although recursions enhance code readability, they are usually inefficient and challenging to debug. Consequently, unless they provide a more efficient solution to a problem, such as in the case of [quicksort](../dnc/quick_sort_test.go), they are generally not preferred.
+Although recursion enhances code readability, they are usually inefficient and challenging to debug. Consequently, unless they provide a more efficient solution to a problem, such as in the case of [quicksort](../dnc/quick_sort_test.go), they are generally not preferred.
 
-During execution, a program typically stores function variables in a memory area known as the stack before executing recursion. The recursive function may assign different values to the same variables that are stored separately for each call during each recursion. When the recursion ends, the stack pops and remembers the values. However, the stack will grow with each call if recursion continues indefinitely, causing the familiar stack overflow error. Since recursion employs the stack to execute, every recursive problem can be converted into an iterative one. This transformation, however, typically leads to more complex code and may require a [stack](../stack).
+During execution, a program typically stores function variables in a memory area known as the stack before executing recursion. The recursive function may assign different values to the same variables that are stored separately for each call during each recursion. When the recursion ends, the stack pops and remembers the values. However, the stack will grow with each call if recursion continues indefinitely, causing the familiar stack overflow error. Since recursion uses the stack, every recursive problem can be converted into an iterative one. This transformation, however, typically leads to more complex code and may require a [stack](../stack).
 
 ## Implementation
 
@@ -34,7 +34,7 @@ func fibonacci(n int) int {
 
 When formulating recursive algorithms, it is essential to consider the following four rules of recursion:
 
-1. It is imperative to establish a base case, or else the program keep recursing and terminate abruptly after running out of stack memory
+1. It is imperative to establish a base case, or else the program will keep recursing and terminate abruptly after running out of stack memory
 2. The algorithm should progress toward the base case at each recursive call
 3. Recursive calls are presumed effective; thus, traversing every recursive call and performing bookkeeping is unnecessary
 4. Use memoization, a technique that prevents redundant computation by caching previously computed results, can enhance the algorithm's efficiency.
